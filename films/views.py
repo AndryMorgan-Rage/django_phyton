@@ -84,3 +84,11 @@ def noter_film(request, film_id):
         messages.error(request, "Note invalide : choisissez une valeur entre 1 et 5.")
 
     return redirect("detail_film", film_id=film.id)
+
+
+def classement(request):
+    films = (Film.objects.filter(approuve=True)
+             .annotate(moyenne=Avg("notes__valeur"), nb=Count("notes"))
+             .filter(nb_note__gt=0) #superieur a 0
+             .order_by("-moyenne", "-nb"))
+    return render(request, "films/classement.html", {"films": films})

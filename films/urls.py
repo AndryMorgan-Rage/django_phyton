@@ -9,4 +9,5 @@ urlpatterns = [
     path("realisateur/<str:nom>/", views.films_par_realisateur, name="realisateur"),
     path("proposer/", views.proposer_film, name="proposer"),
     path("inscription/", views.inscription, name="inscription"),
+    path("classement/", views.classement, name="classement"),
 ]
