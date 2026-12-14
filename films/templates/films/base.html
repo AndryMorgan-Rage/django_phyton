@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}CinéHub{% endblock %}</title>
+</head>
+<body>
+  <nav>
+    <a href="{% url 'liste' %}">CinéHub</a>
+    <a href="{% url 'proposer' %}">Proposer un film</a>
+
+    {% if user.is_authenticated %}
+      <span>Bonjour {{ user.username }}</span>
+      <form method="post" action="{% url 'logout' %}" style="display:inline">
+        {% csrf_token %}
+        <button type="submit">Déconnexion</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}">Connexion</a>
+      <a href="{% url 'inscription' %}">Inscription</a>
+    {% endif %}
+  </nav>
+
+  {% block content %}{% endblock %}
+</body>
+</html>

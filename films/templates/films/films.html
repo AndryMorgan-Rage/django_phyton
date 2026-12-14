@@ -1,0 +1,17 @@
+{% extends "films/base.html" %}
+
+{% block title %}Liste des films{% endblock %}
+
+{% block content %}
+<h1>Tous les films</h1>
+<ul>
+    {% for film in films %}
+        <li>
+<a href="{% url 'detail_film' film.id %}">{{ film.title }}</a>
+            ({{ film.annee_sortie }}) - {{ film.realisateur }}
+        </li>
+    {% empty %}
+        <li>Aucun film pour le moment.</li>
+    {% endfor %}
+</ul>
+{% endblock %}a

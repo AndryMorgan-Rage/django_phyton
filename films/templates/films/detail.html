@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ film.title }}</title>
+</head>
+<body>
+    <h1>{{ film.title }}</h1>
+
+    <p>Réalisateur : {{ film.realisateur }}</p>
+    <p>Genre : {{ film.genre }} - Année : {{ film.annee_sortie }}</p>
+
+    {% if film.bande_annonce %}
+        <p><a href="{{ film.bande_annonce }}" target="_blank">Voir la bande-annonce</a></p>
+    {% endif %}
+
+    <h2>Notes</h2>
+    {% if stats.nb %}
+      <p>Moyenne : {{ stats.moyenne|floatformat:1 }} / 5
+         ({{ stats.nb }} note{{ stats.nb|pluralize }})</p>
+    {% else %}
+      <p>Pas encore de note.</p>
+    {% endif %}
+
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'noter' film.id %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Noter</button>
+      </form>
+    {% else %}
+      <p><a href="{% url 'login' %}?next={{ request.path }}">
+         Connectez-vous</a> pour noter ce film.</p>
+    {% endif %}
+
+    <p><a href="{% url 'liste' %}">Retour à la liste des films</a></p>
+</body>
+</html>

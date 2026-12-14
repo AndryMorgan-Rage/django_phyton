@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ genre }}</title>
+</head>
+<body>
+    <h1>Films : {{ genre }}</h1>
+
+    {% if films %}
+        <ul>
+            {% for film in films %}
+                <li>
+                    <a href="{% url 'detail' film.id %}">{{ film.titre }}</a>
+                    - <a href="{% url 'genre' film.genre %}">{{ film.genre }}</a>
+                    - <a href="{% url 'realisateur' film.realisateur %}">{{ film.realisateur }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Aucun film trouvé.</p>
+    {% endif %}
+
+    <p><a href="{% url 'liste' %}">← Retour à la liste</a></p>
+</body>
+</html>
