@@ -1,0 +1,19 @@
+{% extends "films/base.html" %}
+
+{% block title %}Classement des films{% endblock %}
+
+{% block content %}
+<h1>Classement des films</h1>
+
+<ol>
+    {% for film in films %}
+        <li>
+            <a href="{% url 'detail_film' film.id %}">{{ film.title }}</a>
+            : {{ film.moyenne|floatformat:1 }} / 5
+            ({{ film.nb }} note{{ film.nb|pluralize }})
+        </li>
+    {% empty %}
+        <li>Aucun film noté pour le moment.</li>
+    {% endfor %}
+</ol>
+{% endblock %}

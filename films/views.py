@@ -89,6 +89,6 @@ def noter_film(request, film_id):
 def classement(request):
     films = (Film.objects.filter(approuve=True)
              .annotate(moyenne=Avg("notes__valeur"), nb=Count("notes"))
-             .filter(nb_note__gt=0) #superieur a 0
+             .filter(nb__gt=0) #superieur a 0
              .order_by("-moyenne", "-nb"))
     return render(request, "films/classement.html", {"films": films})
